@@ -39,5 +39,5 @@ form.addEventListener('submit', (event) => {
   const subject = encodeURIComponent('Сообщение с портфолио от ' + name);
   const body = encodeURIComponent('Имя: ' + name + '\nEmail: ' + email + '\n\n' + message);
   status.textContent = 'Открываем почтовое приложение…';
-  window.location.href = 'mailto:hello@example.com?subject=' + subject + '&body=' + body;
+  window.location.href = 'mailto:ar.elchaninov@mail.ru?subject=' + subject + '&body=' + body;
 });
