@@ -41,3 +41,33 @@ form.addEventListener('submit', (event) => {
   status.textContent = 'Открываем почтовое приложение…';
   window.location.href = 'mailto:ar.elchaninov@mail.ru?subject=' + subject + '&body=' + body;
 });
+(function () {
+  const items = document.querySelectorAll('.work-item img');
+  if (!items.length) return;
+
+  const box = document.createElement('div');
+  box.className = 'lightbox';
+  box.innerHTML = '<img alt="">';
+  document.body.appendChild(box);
+
+  const bigImg = box.querySelector('img');
+
+  items.forEach((img) => {
+    img.addEventListener('click', () => {
+      bigImg.src = img.currentSrc || img.src;
+      bigImg.alt = img.alt;
+      box.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function close() {
+    box.classList.remove('open');
+    document.body.style.overflow = '';
+    bigImg.src = '';
+  }
+  box.addEventListener('click', close);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && box.classList.contains('open')) close();
+  });
+})();
